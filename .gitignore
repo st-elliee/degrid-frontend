@@ -148,3 +148,8 @@ vite.config.ts.timestamp-*
 # Turbo Repo
 .turbo
 .DS_Store
+
+# Cypress
+cypress/screenshots
+cypress/videos
+cypress/downloads

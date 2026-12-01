@@ -110,6 +110,25 @@ Request cell είναι απενεργοποιημένο.
 - Το endpoint ανταλλαγής cells (`inputcoordinates`) δεν μεταφέρει ιδιοκτησία και δεν έχει οθόνη στο frontend.
 - Το avatar των παικτών προέρχεται από εξωτερική υπηρεσία εικόνων. Αν δεν φορτώσει, εμφανίζονται τα αρχικά του ονόματος.
 
+## E2E tests (Cypress)
+
+Τα tests βρίσκονται στο `cypress/e2e/` (αρχεία `*.cy.js`) και οι ρυθμίσεις στο `cypress.config.js`.
+
+Πριν τα tests πρέπει να τρέχουν το backend και το frontend (`npm run dev`), όπως στη Γρήγορη εκκίνηση.
+
+```text
+npx cypress install   # μία φορά: κατεβάζει το Cypress αν το npm δεν έτρεξε το install script του
+npm run cypress:open  # γραφικό περιβάλλον, επιλογή και εκτέλεση tests
+npm run cypress:run   # όλα τα tests headless στο τερματικό
+```
+
+| Μεταβλητή | Προεπιλογή | Χρήση |
+|---|---|---|
+| `CYPRESS_BASE_URL` | `http://localhost:5173` | Διεύθυνση του frontend. |
+| `CYPRESS_API_URL` | `http://127.0.0.1:3000` | Διεύθυνση του backend. Στα tests: `Cypress.expose('apiUrl')`. |
+
+Το `cypress/e2e/smoke.cy.js` ελέγχει μόνο ότι απαντά το backend και ότι φορτώνει η αρχική οθόνη.
+
 ## Οθόνες και endpoints
 
 | # | Οθόνη | Αρχείο | Mockups | Endpoints του backend |
