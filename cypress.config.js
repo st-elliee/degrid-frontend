@@ -9,7 +9,7 @@ export default defineConfig({
     specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
     expose: {
-      apiUrl: process.env.CYPRESS_API_URL || 'http://127.0.0.1:3000',
+      apiUrl: (process.env.CYPRESS_API_URL || 'http://127.0.0.1:3000').replace(/\/+$/, ''),
     },
     viewportWidth: 1280,
     viewportHeight: 800,

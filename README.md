@@ -129,6 +129,46 @@ npm run cypress:run   # όλα τα tests headless στο τερματικό
 
 Το `cypress/e2e/smoke.cy.js` ελέγχει μόνο ότι απαντά το backend και ότι φορτώνει η αρχική οθόνη.
 
+
+### Βοηθητικά για τα E2E tests (#24)
+
+Τα commands φορτώνονται αυτόματα από το Cypress και χρησιμοποιούν το `CYPRESS_API_URL`.
+Κράτησε το αποτέλεσμα της δημιουργίας πριν ορίσεις τη σειρά, ώστε το `afterEach` να μπορεί
+να καθαρίσει το παιχνίδι ακόμη κι αν αποτύχει ο ορισμός της σειράς ή ένας έλεγχος του test.
+
+```js
+let game;
+
+beforeEach(() => {
+  game = undefined;
+  cy.createGame().then((createdGame) => {
+    game = createdGame;
+    return cy.setTurnOrder(game.gameId);
+  });
+});
+
+afterEach(() => {
+  if (game) return cy.cleanupGame(game);
+});
+```
+
+- Το `cy.createGame({ players, language, maxPlayers })` δέχεται προαιρετικές ρυθμίσεις και επιστρέφει
+  `{ gameId, playerIds }`. Από προεπιλογή το API εκχωρεί νέα IDs σε τέσσερις παίκτες.
+  Για flows που επιλέγουν παίκτη από το Home (IDs 1–48), πέρασε αντικείμενα `{ playerId }`
+  μόνο για παίκτες δεσμευμένους για τα tests και διαθέσιμους στο συγκεκριμένο backend.
+- Το `cy.setTurnOrder(gameId, playerIds)` δέχεται προαιρετικά συγκεκριμένη σειρά με όλα τα IDs,
+  μία φορά το καθένα. Χωρίς δεύτερο όρισμα χρησιμοποιεί τη σειρά του παιχνιδιού.
+- Το `cy.forfeitGame(gameId, playerId)` αφαιρεί έναν παίκτη από το παιχνίδι.
+  Το `cy.exitGame(playerId)` αφαιρεί τον παίκτη από τα παιχνίδια και την ουρά.
+  Χρησιμοποίησε το exit μόνο για δικούς σου test παίκτες.
+- Το `cy.cleanupGame(game)` επαναλαμβάνει το forfeit για όλους τους παίκτες του παιχνιδιού.
+  Μπορεί να ξανακληθεί αν έχουν ήδη αποχωρήσει. Το backend διατηρεί τις εγγραφές του παιχνιδιού
+  και των παικτών στη μνήμη μετά την αποχώρηση.
+
+Το `cypress/e2e/helpers.cy.js` ελέγχει τα commands με πραγματικές κλήσεις στο API.
+Για εκτέλεση σε deployed περιβάλλον όρισε το `CYPRESS_BASE_URL` και το `CYPRESS_API_URL`
+στις αντίστοιχες διευθύνσεις και χρησιμοποίησε backend όπου επιτρέπονται test δεδομένα.
+
 ## Οθόνες και endpoints
 
 | # | Οθόνη | Αρχείο | Mockups | Endpoints του backend |

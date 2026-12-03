@@ -1,1 +1,1 @@
-// Φορτώνεται πριν από κάθε spec. Εδώ μπαίνουν τα κοινά commands των tests (task #24).
+import './commands.js';
