@@ -1,0 +1,9 @@
+{
+  "_source": "Οι ερωτήσεις του backend (degrid-backend/models/Challenge.js). Το API δεν επιστρέφει τη σωστή απάντηση.",
+  "answers": {
+    "What is 2 + 2?": "4",
+    "Which HTTP method retrieves a resource?": "GET",
+    "How many cells are in a 16 by 16 grid?": "256",
+    "What is the binary representation of decimal 2?": "10"
+  }
+}
