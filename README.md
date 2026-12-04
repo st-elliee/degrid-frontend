@@ -169,6 +169,19 @@ afterEach(() => {
 Για εκτέλεση σε deployed περιβάλλον όρισε το `CYPRESS_BASE_URL` και το `CYPRESS_API_URL`
 στις αντίστοιχες διευθύνσεις και χρησιμοποίησε backend όπου επιτρέπονται test δεδομένα.
 
+### Happy paths (#25, #26)
+
+- `cypress/e2e/happy-path-game.cy.js` (#25): δημιουργεί game με 4 ελεύθερους παίκτες από τους 1–48 και ο πρώτος
+  επιλέγεται στο Home. Μετά: **Back to game** → συντεταγμένες `4 , 5` → approved → challenge → σωστή απάντηση →
+  «CONGRATULATIONS!». Στο τέλος ελέγχει μέσω API ότι το κελί ανήκει στον παίκτη.
+- `cypress/e2e/happy-path-queue.cy.js` (#26): ένας ελεύθερος παίκτης μπαίνει στην ουρά από το Home και εμφανίζεται ως
+  «(Me)». Το test συμπληρώνει την ουρά ως τους 4 με νέους test παίκτες μέσω API → «THE GAME STARTS NOW!» → game board.
+  Αν στην ουρά υπάρχουν ήδη παίκτες (π.χ. οι 5 και 6 του seed), μπαίνουν στο ίδιο game και αφαιρούνται στον καθαρισμό.
+- Οι σωστές απαντήσεις είναι στο `cypress/fixtures/challenges.json`, γιατί το API δεν τις επιστρέφει. Αν αλλάξουν οι
+  ερωτήσεις στο `degrid-backend/models/Challenge.js`, πρέπει να ενημερωθεί και το fixture.
+- Επιπλέον commands: `cy.findFreePlayers(count)` (παίκτες 1–48 εκτός game και ουράς, από το 48 προς τα κάτω),
+  `cy.selectHomePlayer(playerId)`, `cy.joinQueue(playerId)` και `cy.createFreePlayers()` (4 νέοι παίκτες εκτός game).
+
 ## Οθόνες και endpoints
 
 | # | Οθόνη | Αρχείο | Mockups | Endpoints του backend |

@@ -84,6 +84,18 @@ Cypress.Commands.add('findFreePlayers', (count) => {
   });
 });
 
+/** Add a player to the queue. The response is the queue after the join. */
+Cypress.Commands.add('joinQueue', (playerId) => {
+  return requestGameApi('POST', '/queue/players', 200, { playerId });
+});
+
+/** Create players with fresh IDs that are free to join the queue (a game is needed to create them). */
+Cypress.Commands.add('createFreePlayers', () => {
+  return cy.createGame().then((game) => {
+    return cy.cleanupGame(game).then(() => game.playerIds);
+  });
+});
+
 /** Select a player on Home, as the user does with "Playing as". */
 Cypress.Commands.add('selectHomePlayer', (playerId) => {
   cy.contains('label', 'Playing as').find('select').select(String(playerId));
