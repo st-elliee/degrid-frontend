@@ -60,3 +60,43 @@ Cypress.Commands.add('cleanupGame', ({ gameId, playerIds }) => {
     return cy.forfeitGame(gameId, playerId);
   });
 });
+
+/** Players that can be selected on Home ("Playing as"). */
+const HOME_PLAYER_IDS = Array.from({ length: 48 }, (_, index) => index + 1);
+
+/**
+ * Find Home players (IDs 1–48) that are neither in an active game nor in the queue.
+ * Searches from 48 downwards to stay away from the seed players of the manual scenarios.
+ */
+Cypress.Commands.add('findFreePlayers', (count) => {
+  return requestGameApi('GET', '/games', 200).then((games) => {
+    const busy = new Set();
+    for (const game of games) {
+      if (game.status === 'finished') continue;
+      for (const { playerId } of game.players) busy.add(playerId);
+    }
+    return requestGameApi('GET', '/queue/players', 200).then((queue) => {
+      for (const { playerId } of queue.players) busy.add(playerId);
+      const free = HOME_PLAYER_IDS.filter((id) => !busy.has(id)).reverse().slice(0, count);
+      expect(free, 'free Home players').to.have.length(count);
+      return free;
+    });
+  });
+});
+
+/** Add a player to the queue. The response is the queue after the join. */
+Cypress.Commands.add('joinQueue', (playerId) => {
+  return requestGameApi('POST', '/queue/players', 200, { playerId });
+});
+
+/** Create players with fresh IDs that are free to join the queue (a game is needed to create them). */
+Cypress.Commands.add('createFreePlayers', () => {
+  return cy.createGame().then((game) => {
+    return cy.cleanupGame(game).then(() => game.playerIds);
+  });
+});
+
+/** Select a player on Home, as the user does with "Playing as". */
+Cypress.Commands.add('selectHomePlayer', (playerId) => {
+  cy.contains('label', 'Playing as').find('select').select(String(playerId));
+});
