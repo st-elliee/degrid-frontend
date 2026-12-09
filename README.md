@@ -242,3 +242,16 @@ src/
 - `main`: η τελική έκδοση.
 - Ένα branch ανά μέλος της ομάδας (`dev-elisavet`, `dev-sotiris`, `dev-anastasia`). Οι αλλαγές περνούν στο `main` με
   Pull Request.
+
+## CI/CD (GitHub Actions + Render)
+
+Το workflow `.github/workflows/ci.yml` τρέχει σε push στο `main`, σε κάθε pull request και χειροκίνητα.
+
+- **`ci`**: `npm ci`, build με `VITE_API_URL` προς το deployed backend, και τα Cypress E2E tests (`cypress-io/github-action`)
+  πάνω στο build (`vite preview`) απέναντι στο deployed backend (`CYPRESS_API_URL`). Πριν τα tests ξυπνά το backend
+  (το free Render κοιμάται). Σε αποτυχία ανεβαίνουν τα screenshots ως artifact.
+- **`cd`**: τρέχει μόνο στο `main` και μόνο αν πέρασε το `ci`. Ενεργοποιεί το deploy του Static Site στο Render.
+  Το Auto-Deploy του Render είναι κλειστό, άρα το deploy γίνεται μόνο από εδώ.
+
+Secrets του repo (Settings → Secrets and variables → Actions): `RENDER_SERVICE_ID` (το `srv-...` του Static Site) και `RENDER_API_KEY`.
+Προαιρετικά, το repository variable `BACKEND_URL` αλλάζει το backend των tests (default το deployed backend της ομάδας).
