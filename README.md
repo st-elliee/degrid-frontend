@@ -8,6 +8,17 @@ React (Vite) frontend του παιχνιδιού **Degrid**, ενός πολυ�
 Το frontend επικοινωνεί με το backend ([degrid-backend](https://github.com/st-elliee/degrid-backend)) μέσω HTTP
 (axios). Δεν προσομοιώνονται απαντήσεις: όλα τα δεδομένα έρχονται από το backend.
 
+## Deployed εκδοχή
+
+| | URL |
+|---|---|
+| Frontend (Render Static Site) | https://degrid-frontend-4kek.onrender.com |
+| Backend (Render Web Service) | https://degrid-backend-z6om.onrender.com |
+| Swagger του backend | https://degrid-backend-z6om.onrender.com/api-docs/ |
+
+Το backend τρέχει σε free plan του Render και κοιμάται μετά από αδράνεια. Το πρώτο αίτημα μπορεί να αργήσει περίπου
+50 δευτερόλεπτα. Τα δεδομένα του backend είναι στη μνήμη και χάνονται σε κάθε επανεκκίνηση.
+
 ## Απαιτήσεις
 
 - Node.js 22.12 ή νεότερο, με npm.
@@ -128,6 +139,25 @@ npm run cypress:run   # όλα τα tests headless στο τερματικό
 | `CYPRESS_API_URL` | `http://127.0.0.1:3000` | Διεύθυνση του backend. Στα tests: `Cypress.expose('apiUrl')`. |
 
 Το `cypress/e2e/smoke.cy.js` ελέγχει μόνο ότι απαντά το backend και ότι φορτώνει η αρχική οθόνη.
+
+### Σενάρια E2E και οθόνες
+
+| Σενάριο | Αρχείο | Οθόνες |
+|---|---|---|
+| Happy path 1: κίνηση σε game (#25) | `happy-path-game.cy.js` | Home → Game board → Challenge |
+| Happy path 2: ουρά και έναρξη game (#26) | `happy-path-queue.cy.js` | Home → Queue → Game board |
+| Unhappy path: άκυρες συντεταγμένες (#27) | `unhappy-path.cy.js` | Game board |
+
+Μαζί τα σενάρια καλύπτουν και τις 4 οθόνες (Home, Queue, Game board, Challenge). Τα `smoke.cy.js` και `helpers.cy.js`
+ελέγχουν τη σύνδεση με το backend και τα βοηθητικά commands. Κάθε test καθαρίζει τα δεδομένα που δημιουργεί και
+μπορεί να τρέχει επαναλαμβανόμενα, τοπικά αλλά και απέναντι στο deployed backend.
+
+Για εκτέλεση απέναντι στο deployed backend:
+
+```text
+VITE_API_URL=https://degrid-backend-z6om.onrender.com npm run dev
+CYPRESS_API_URL=https://degrid-backend-z6om.onrender.com npm run cypress:run
+```
 
 
 ### Βοηθητικά για τα E2E tests (#24)
