@@ -13,11 +13,11 @@ React (Vite) frontend του παιχνιδιού **Degrid**, ενός πολυ�
 | | URL |
 |---|---|
 | Frontend (Render Static Site) | https://degrid-frontend-4kek.onrender.com |
-| Backend (Render Web Service) | https://degrid-backend-z6om.onrender.com |
+| Backend API (Render Web Service) | https://degrid-backend-z6om.onrender.com/games |
 | Swagger του backend | https://degrid-backend-z6om.onrender.com/api-docs/ |
 
 Το backend τρέχει σε free plan του Render και κοιμάται μετά από αδράνεια. Το πρώτο αίτημα μπορεί να αργήσει περίπου
-50 δευτερόλεπτα. Τα δεδομένα του backend είναι στη μνήμη και χάνονται σε κάθε επανεκκίνηση.
+50 δευτερόλεπτα. Η ρίζα του backend (`/`) δεν έχει route και επιστρέφει 404. Δοκίμασε το `/games` ή το Swagger. Τα δεδομένα του backend είναι στη μνήμη και χάνονται σε κάθε επανεκκίνηση.
 
 ## Απαιτήσεις
 
